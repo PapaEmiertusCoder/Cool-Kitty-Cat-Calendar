@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Wellness Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Happy Wellness Dashboard</h1>
+        <div class="user-stats">
+            <span class="stat-badge">⭐ Points: <strong id="point-count">0</strong></span>
+            <span class="stat-badge">🔥 Streak: <strong id="streak-count">0</strong> Days</span>
+        </div>
+    </nav>
+
+    <div id="app-container">
+        <aside class="sidebar">
+            <div id="companion-area">
+                <div id="cat-bubble" class="speech-bubble">Mew! Ready for a great day?</div>
+                
+                <div class="cat-image-container">
+                    <img id="cat-sprite" src="https://cataas.com/cat?width=300" alt="Your Random Cat Companion">
+                </div>
+                
+                <div class="controls">
+                    <button class="primary-btn" onclick="petCat()">Talk to me</button>
+                    <button class="secondary-btn" onclick="feedCat()">Feed (5 pts)</button>
+                </div>
+            </div>
+            
+            <section id="settings" class="card">
+                <h3>Customization</h3>
+                <input type="file" id="bg-upload" accept="image/*">
+                <label for="bg-upload" class="upload-btn">Change Background</label>
+                <button onclick="resetData()" class="danger-btn">Reset All Data</button>
+            </section>
+        </aside>
+
+        <main class="main-content">
+            <section id="calendar-section" class="card">
+                <div class="calendar-header">
+                    <button onclick="changeMonth(-1)">&#9664;</button>
+                    <h2 id="month-year-display">Month Year</h2>
+                    <button onclick="changeMonth(1)">&#9654;</button>
+                </div>
+                <div id="calendar-grid" class="calendar-grid"></div>
+            </section>
+
+            <section id="goal-section" class="card">
+                <h2>Today's Goals</h2>
+                <div class="input-group">
+                    <input type="text" id="goal-input" placeholder="Enter a wellness goal...">
+                    <button onclick="addGoal()" class="primary-btn">Add</button>
+                </div>
+                <ul id="goal-list"></ul>
+                <button class="finish-day-btn" onclick="completeDay()">✅ Complete All Daily Goals (10 pts)</button>
+            </section>
+
+            <section id="shop" class="card">
+                <h2>Companion Shop</h2>
+                <p>Spend your daily points to spoil your cat!</p>
+                <div class="shop-items">
+                    <button onclick="buyItem('Cool Hat', 50)">🎩 Buy Cool Hat (50 pts)</button>
+                    <button onclick="buyItem('Golden Treat', 30)">🐟 Buy Golden Treat (30 pts)</button>
+                    <button onclick="getNewCat(10)">🐾 Summon New Cat (10 pts)</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <div id="celebration-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

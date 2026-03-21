@@ -1,0 +1,145 @@
+/* Base Styles */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    color: #333;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar h1 { margin: 0; color: #2c3e50; font-size: 1.5em; }
+
+.stat-badge {
+    background: #eef2f5;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-left: 10px;
+    font-size: 1.1em;
+}
+
+/* Dashboard Layout */
+#app-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Card Styling */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+/* Sidebar & Companion */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#companion-area {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.cat-image-container img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 4px solid #f0f4f8;
+    margin: 10px 0;
+}
+
+.speech-bubble {
+    background: #fff9c4;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #5c4a0d;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: #fff9c4 transparent transparent transparent;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    transition: all 0.2s;
+    font-size: 1em;
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+.primary-btn { background: #4a90e2; color: white; }
+.secondary-btn { background: #ffcc00; color: #333; }
+.danger-btn { background: #e74c3c; color: white; width: 100%; margin-top: 10px; }
+.finish-day-btn { background: #2ecc71; color: white; width: 100%; margin-top: 20px; font-size: 1.1em; padding: 15px; }
+
+/* Calendar */
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.day-cell {
+    background: #f8f9fa; padding: 15px 5px; text-align: center; border-radius: 10px; font-weight: bold;
+}
+.day-cell.completed { background: #2ecc71; color: white; }
+.day-cell.missed { background: #e74c3c; color: white; }
+.day-cell.today { border: 3px solid #f1c40f; }
+
+/* Input & Goals */
+.input-group { display: flex; gap: 10px; margin-bottom: 15px; }
+input[type="text"] {
+    flex: 1; padding: 12px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1em;
+}
+#goal-list { list-style: none; padding: 0; }
+#goal-list li {
+    display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; padding: 10px 15px; border-radius: 10px; margin-bottom: 10px;
+}
+
+.shop-items { display: flex; flex-direction: column; gap: 10px; }
+.upload-btn { display: block; text-align: center; background: #ecf0f1; padding: 10px; border-radius: 10px; cursor: pointer; margin-top: 10px; }
+input[type="file"] { display: none; }
+
+/* Animations */
+#celebration-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; overflow: hidden; }
+.confetti { position: absolute; width: 10px; height: 20px; background-color: red; top: -20px; animation: fall linear forwards; }
+.balloon { position: absolute; width: 40px; height: 50px; background-color: blue; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; top: -60px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
