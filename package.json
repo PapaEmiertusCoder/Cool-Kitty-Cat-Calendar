@@ -1,0 +1,5 @@
+file.reference.HappyWellnessCalenda-public_html=public_html
+file.reference.HappyWellnessCalenda-test=test
+files.encoding=UTF-8
+site.root.folder=${file.reference.HappyWellnessCalenda-public_html}
+test.folder=${file.reference.HappyWellnessCalenda-test}
